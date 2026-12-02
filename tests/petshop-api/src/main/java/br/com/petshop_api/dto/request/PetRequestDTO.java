@@ -1,4 +1,4 @@
-package br.com.petshop_api.dto;
+package br.com.petshop_api.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
