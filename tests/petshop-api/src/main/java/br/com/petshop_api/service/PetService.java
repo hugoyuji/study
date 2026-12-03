@@ -1,0 +1,37 @@
+package br.com.petshop_api.service;
+
+import br.com.petshop_api.dto.request.PetRequestDTO;
+import br.com.petshop_api.dto.response.PetResponseDTO;
+import br.com.petshop_api.model.Pet;
+import br.com.petshop_api.repository.PetRepository;
+import org.springframework.stereotype.Service;
+
+@Service
+public class PetService {
+
+    private final PetRepository petRepository;
+
+    public PetService(PetRepository petRepository) {
+        this.petRepository = petRepository;
+    }
+
+    public PetResponseDTO cadastrar(PetRequestDTO dados) {
+        Pet pet = new Pet();
+        pet.setNome(dados.nome());
+        pet.setEspecie(dados.especie());
+        pet.setRaca(dados.raca());
+        pet.setResponsavel(dados.responsavel());
+        pet.setIdade(dados.idade());
+
+        Pet petSalvo = petRepository.save(pet);
+
+        return new PetResponseDTO(
+                petSalvo.getId(),
+                petSalvo.getNome(),
+                petSalvo.getEspecie(),
+                petSalvo.getRaca(),
+                petSalvo.getResponsavel(),
+                petSalvo.getIdade()
+        );
+    }
+}
