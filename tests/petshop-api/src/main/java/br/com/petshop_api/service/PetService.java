@@ -6,6 +6,8 @@ import br.com.petshop_api.model.Pet;
 import br.com.petshop_api.repository.PetRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class PetService {
 
@@ -33,5 +35,19 @@ public class PetService {
                 petSalvo.getResponsavel(),
                 petSalvo.getIdade()
         );
+    }
+
+    public List<PetResponseDTO> listar() {
+        return petRepository.findAll()
+                .stream()
+                .map(pet -> new PetResponseDTO(
+                        pet.getId(),
+                        pet.getNome(),
+                        pet.getEspecie(),
+                        pet.getRaca(),
+                        pet.getResponsavel(),
+                        pet.getIdade()
+                ))
+                .toList();
     }
 }
