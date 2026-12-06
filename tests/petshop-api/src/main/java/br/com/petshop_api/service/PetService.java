@@ -51,7 +51,6 @@ public class PetService {
                 .toList();
     }
 
-
     public PetResponseDTO buscarPorId(Long id) {
         Pet pet = petRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Pet não encontrado."));
@@ -65,4 +64,27 @@ public class PetService {
                 pet.getIdade()
         );
     }
+
+    public PetResponseDTO atualizar(Long id, PetRequestDTO dados) {
+        Pet pet = petRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Pet não encontrado."));
+
+        pet.setNome(dados.nome());
+        pet.setEspecie(dados.especie());
+        pet.setRaca(dados.raca());
+        pet.setResponsavel(dados.responsavel());
+        pet.setIdade(dados.idade());
+
+        Pet petAtualizado = petRepository.save(pet);
+
+        return new PetResponseDTO(
+                petAtualizado.getId(),
+                petAtualizado.getNome(),
+                petAtualizado.getEspecie(),
+                petAtualizado.getRaca(),
+                petAtualizado.getResponsavel(),
+                petAtualizado.getIdade()
+        );
+    }
+
 }
