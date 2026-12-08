@@ -87,4 +87,10 @@ public class PetService {
         );
     }
 
+    public void deletar(Long id) {
+        Pet pet = petRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Pet não encontrado."));
+
+        petRepository.delete(pet);
+    }
 }
