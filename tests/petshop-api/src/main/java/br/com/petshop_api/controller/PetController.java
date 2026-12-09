@@ -6,6 +6,8 @@ import br.com.petshop_api.service.PetService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/pets")
 public class PetController {
@@ -22,4 +24,12 @@ public class PetController {
 
         return ResponseEntity.status(201).body(pet);
     }
+
+    @GetMapping
+    public ResponseEntity<List<PetResponseDTO>> listar() {
+        List<PetResponseDTO> pets = petService.listar();
+
+        return ResponseEntity.ok(pets);
+    }
+
 }
