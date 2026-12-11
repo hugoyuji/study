@@ -32,4 +32,12 @@ public class PetController {
         return ResponseEntity.ok(pets);
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<PetResponseDTO> buscarPorId(@PathVariable Long id) {
+        PetResponseDTO pet = petService.buscarPorId(id);
+
+        return ResponseEntity.ok(pet);
+    }
+
+
 }
