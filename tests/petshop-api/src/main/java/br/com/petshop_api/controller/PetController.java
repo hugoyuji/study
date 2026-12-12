@@ -39,5 +39,13 @@ public class PetController {
         return ResponseEntity.ok(pet);
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<PetResponseDTO> atualizar(
+            @PathVariable Long id,
+            @RequestBody PetRequestDTO dados) {
 
+        PetResponseDTO pet = petService.atualizar(id, dados);
+
+        return ResponseEntity.ok(pet);
+    }
 }
