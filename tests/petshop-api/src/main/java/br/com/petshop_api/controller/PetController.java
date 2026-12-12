@@ -48,4 +48,11 @@ public class PetController {
 
         return ResponseEntity.ok(pet);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+        petService.deletar(id);
+
+        return ResponseEntity.noContent().build();
+    }
 }
