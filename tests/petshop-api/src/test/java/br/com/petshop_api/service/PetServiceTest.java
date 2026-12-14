@@ -11,6 +11,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -50,4 +52,36 @@ class PetServiceTest {
 
         verify(petRepository, times(1)).save(any(Pet.class));
     }
+
+    @Test
+    void deveListarPets() {
+        Pet pet1 = new Pet();
+        pet1.setId(1L);
+        pet1.setNome("Rex");
+        pet1.setEspecie("Cachorro");
+        pet1.setRaca("Labrador");
+        pet1.setResponsavel("João");
+        pet1.setIdade(3);
+
+        Pet pet2 = new Pet();
+        pet2.setId(2L);
+        pet2.setNome("Mimi");
+        pet2.setEspecie("Gato");
+        pet2.setRaca("Siamês");
+        pet2.setResponsavel("Maria");
+        pet2.setIdade(2);
+
+        when(petRepository.findAll()).thenReturn(List.of(pet1, pet2));
+
+        List<PetResponseDTO> resposta = petService.listar();
+
+        assertNotNull(resposta);
+        assertEquals(2, resposta.size());
+
+        assertEquals("Rex", resposta.get(0).getNome());
+        assertEquals("Mimi", resposta.get(1).getNome());
+
+        verify(petRepository, times(1)).findAll();
+    }
+
 }
