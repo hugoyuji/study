@@ -12,6 +12,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -83,5 +84,28 @@ class PetServiceTest {
 
         verify(petRepository, times(1)).findAll();
     }
+
+    @Test
+    void deveBuscarPetPorId() {
+        Pet pet = new Pet();
+        pet.setId(1L);
+        pet.setNome("Rex");
+        pet.setEspecie("Cachorro");
+        pet.setRaca("Labrador");
+        pet.setResponsavel("João");
+        pet.setIdade(3);
+
+        when(petRepository.findById(1L)).thenReturn(Optional.of(pet));
+
+        PetResponseDTO resposta = petService.buscarPorId(1L);
+
+        assertNotNull(resposta);
+        assertEquals(1L, resposta.getId());
+        assertEquals("Rex", resposta.getNome());
+        assertEquals("Cachorro", resposta.getEspecie());
+
+        verify(petRepository, times(1)).findById(1L);
+    }
+
 
 }
