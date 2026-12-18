@@ -122,4 +122,37 @@ class PetServiceTest {
         verify(petRepository, times(1)).findById(99L);
     }
 
+    @Test
+    void deveAtualizarPet() {
+        Pet pet = new Pet();
+        pet.setId(1L);
+        pet.setNome("Rex");
+        pet.setEspecie("Cachorro");
+        pet.setRaca("Labrador");
+        pet.setResponsavel("João");
+        pet.setIdade(3);
+
+        PetRequestDTO dados = new PetRequestDTO(
+                "Thor",
+                "Cachorro",
+                "Golden Retriever",
+                "Maria",
+                5
+        );
+
+        when(petRepository.findById(1L)).thenReturn(Optional.of(pet));
+        when(petRepository.save(any(Pet.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        PetResponseDTO resposta = petService.atualizar(1L, dados);
+
+        assertNotNull(resposta);
+        assertEquals(1L, resposta.getId());
+        assertEquals("Thor", resposta.getNome());
+        assertEquals("Golden Retriever", resposta.getRaca());
+        assertEquals("Maria", resposta.getResponsavel());
+        assertEquals(5, resposta.getIdade());
+
+        verify(petRepository, times(1)).findById(1L);
+        verify(petRepository, times(1)).save(any(Pet.class));
+    }
 }
