@@ -155,4 +155,27 @@ class PetServiceTest {
         verify(petRepository, times(1)).findById(1L);
         verify(petRepository, times(1)).save(any(Pet.class));
     }
+
+    @Test
+    void deveLancarExcecaoAoAtualizarPetNaoEncontrado() {
+        PetRequestDTO dados = new PetRequestDTO(
+                "Thor",
+                "Cachorro",
+                "Golden Retriever",
+                "Maria",
+                5
+        );
+
+        when(petRepository.findById(99L)).thenReturn(Optional.empty());
+
+        RuntimeException excecao = assertThrows(
+                RuntimeException.class,
+                () -> petService.atualizar(99L, dados)
+        );
+
+        assertEquals("Pet não encontrado.", excecao.getMessage());
+
+        verify(petRepository, times(1)).findById(99L);
+        verify(petRepository, never()).save(any(Pet.class));
+    }
 }
