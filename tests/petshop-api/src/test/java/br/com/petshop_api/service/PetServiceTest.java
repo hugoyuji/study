@@ -178,4 +178,22 @@ class PetServiceTest {
         verify(petRepository, times(1)).findById(99L);
         verify(petRepository, never()).save(any(Pet.class));
     }
+
+    @Test
+    void deveDeletarPet() {
+        Pet pet = new Pet();
+        pet.setId(1L);
+        pet.setNome("Rex");
+        pet.setEspecie("Cachorro");
+        pet.setRaca("Labrador");
+        pet.setResponsavel("João");
+        pet.setIdade(3);
+
+        when(petRepository.findById(1L)).thenReturn(Optional.of(pet));
+
+        petService.deletar(1L);
+
+        verify(petRepository, times(1)).findById(1L);
+        verify(petRepository, times(1)).delete(pet);
+    }
 }
