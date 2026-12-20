@@ -196,4 +196,19 @@ class PetServiceTest {
         verify(petRepository, times(1)).findById(1L);
         verify(petRepository, times(1)).delete(pet);
     }
+
+    @Test
+    void deveLancarExcecaoAoDeletarPetNaoEncontrado() {
+        when(petRepository.findById(99L)).thenReturn(Optional.empty());
+
+        RuntimeException excecao = assertThrows(
+                RuntimeException.class,
+                () -> petService.deletar(99L)
+        );
+
+        assertEquals("Pet não encontrado.", excecao.getMessage());
+
+        verify(petRepository, times(1)).findById(99L);
+        verify(petRepository, never()).delete(any(Pet.class));
+    }
 }
