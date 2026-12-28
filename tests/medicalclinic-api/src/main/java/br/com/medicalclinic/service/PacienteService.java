@@ -1,5 +1,8 @@
 package br.com.medicalclinic.service;
 
+import br.com.medicalclinic.dto.request.PacienteRequestDTO;
+import br.com.medicalclinic.dto.response.PacienteResponseDTO;
+import br.com.medicalclinic.model.Paciente;
 import br.com.medicalclinic.repository.PacienteRepository;
 import org.springframework.stereotype.Service;
 
@@ -10,5 +13,25 @@ public class PacienteService {
 
     public PacienteService(PacienteRepository repository) {
         this.repository = repository;
+    }
+
+    public PacienteResponseDTO cadastrar(PacienteRequestDTO dados) {
+        Paciente paciente = new Paciente();
+        paciente.setNome(dados.nome());
+        paciente.setCpf(dados.cpf());
+        paciente.setDataNascimento(dados.dataNascimento());
+        paciente.setEmail(dados.email());
+        paciente.setTelefone(dados.telefone());
+
+        repository.save(paciente);
+
+        return new PacienteResponseDTO(
+                paciente.getId(),
+                paciente.getNome(),
+                paciente.getCpf(),
+                paciente.getDataNascimento(),
+                paciente.getEmail(),
+                paciente.getTelefone()
+        );
     }
 }
