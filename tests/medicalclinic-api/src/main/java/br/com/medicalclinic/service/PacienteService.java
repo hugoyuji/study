@@ -6,6 +6,8 @@ import br.com.medicalclinic.model.Paciente;
 import br.com.medicalclinic.repository.PacienteRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class PacienteService {
 
@@ -33,5 +35,19 @@ public class PacienteService {
                 paciente.getEmail(),
                 paciente.getTelefone()
         );
+    }
+
+    public List<PacienteResponseDTO> listarTodos() {
+        return repository.findAll()
+                .stream()
+                .map(p -> new PacienteResponseDTO(
+                        p.getId(),
+                        p.getNome(),
+                        p.getCpf(),
+                        p.getDataNascimento(),
+                        p.getEmail(),
+                        p.getTelefone()
+                ))
+                .toList();
     }
 }
