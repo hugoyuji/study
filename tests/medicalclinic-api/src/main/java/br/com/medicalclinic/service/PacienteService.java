@@ -50,4 +50,18 @@ public class PacienteService {
                 ))
                 .toList();
     }
+
+    public PacienteResponseDTO buscarPorId(Long id) {
+        Paciente paciente = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Paciente não encontrado"));
+
+        return new PacienteResponseDTO(
+                paciente.getId(),
+                paciente.getNome(),
+                paciente.getCpf(),
+                paciente.getDataNascimento(),
+                paciente.getEmail(),
+                paciente.getTelefone()
+        );
+    }
 }
