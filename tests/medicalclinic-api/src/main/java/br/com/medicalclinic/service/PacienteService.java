@@ -64,4 +64,26 @@ public class PacienteService {
                 paciente.getTelefone()
         );
     }
+
+    public PacienteResponseDTO atualizar(Long id, PacienteRequestDTO dados) {
+        Paciente paciente = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Paciente não encontrado"));
+
+        paciente.setNome(dados.nome());
+        paciente.setCpf(dados.cpf());
+        paciente.setDataNascimento(dados.dataNascimento());
+        paciente.setEmail(dados.email());
+        paciente.setTelefone(dados.telefone());
+
+        paciente = repository.save(paciente);
+
+        return new PacienteResponseDTO(
+                paciente.getId(),
+                paciente.getNome(),
+                paciente.getCpf(),
+                paciente.getDataNascimento(),
+                paciente.getEmail(),
+                paciente.getTelefone()
+        );
+    }
 }
