@@ -86,4 +86,11 @@ public class PacienteService {
                 paciente.getTelefone()
         );
     }
+
+    public void excluir(Long id) {
+        Paciente paciente = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Paciente não encontrado"));
+
+        repository.delete(paciente);
+    }
 }
