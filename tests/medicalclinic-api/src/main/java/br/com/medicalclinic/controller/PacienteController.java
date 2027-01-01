@@ -6,6 +6,8 @@ import br.com.medicalclinic.service.PacienteService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/pacientes")
 public class PacienteController {
@@ -20,5 +22,10 @@ public class PacienteController {
     @ResponseStatus(HttpStatus.CREATED)
     public PacienteResponseDTO cadastrar(@RequestBody PacienteRequestDTO dados) {
         return service.cadastrar(dados);
+    }
+
+    @GetMapping
+    public List<PacienteResponseDTO> listarTodos() {
+        return service.listarTodos();
     }
 }
